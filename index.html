@@ -723,5 +723,14 @@ addEventListener('resize',size);
 size();draw();render();syncCatalog();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCatalog()});checkBadges();showDaily();
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/Fixtile/sw.js")
+      .then(() => console.log("FixTile App Ready"))
+      .catch((error) => console.error("Service Worker Error:", error));
+  });
+}
+  </script>
 </body>
 </html>

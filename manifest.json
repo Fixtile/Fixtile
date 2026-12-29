@@ -9,6 +9,23 @@
   "orientation": "portrait",
   "background_color": "#160b3a",
   "theme_color": "#160b3a",
+  "screenshots": [
+  {
+    "src": "home.png",
+    "type": "image/png",
+    "form_factor": "narrow"
+  },
+  {
+    "src": "levels.png",
+    "type": "image/png",
+    "form_factor": "narrow"
+  },
+  {
+    "src": "gameplay.png",
+    "type": "image/png",
+    "form_factor": "narrow"
+  }
+],
   "icons": [
     {
       "src": "icons/192.png",

@@ -3,6 +3,7 @@
   "short_name": "FixTile",
   "description": "Play Smart. Think Better.",
   "start_url": "/Fixtile/",
+  "id": "/Fixtile/",
   "scope": "/Fixtile/",
   "display": "standalone",
   "orientation": "portrait",

@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="../assets/admin.css"><title>FixTile Admin</title></head><body><main>
+<div class="row" style="justify-content:space-between"><h1>FixTile Admin</h1><button id="out">Log out</button></div>
+<div id="msg" role="status"></div>
+<div class="card row" style="justify-content:space-around;text-align:center"><div><div class="num" id="total">0</div>Uploaded</div><div><div class="num" id="live">0</div>Published</div></div>
+<div class="card"><h2>Bulk upload</h2><div class="row"><input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple></div>
+<div class="row"><select id="upCat" aria-label="Category"></select><label><input type="checkbox" id="upPub"> Publish now</label><button id="up" disabled>Upload</button></div>
+<div class="grid" id="preview"></div></div>
+<details class="card"><summary><b>Categories</b></summary><p>“Mixed” shows every category in the game.</p><div id="cats"></div>
+<form class="row" id="addCat"><input id="cIcon" placeholder="Icon" size="4" maxlength="8"><input id="cName" placeholder="New category name" maxlength="30" required><button>Add</button></form></details>
+<div class="card"><h2>Gallery</h2><div class="row"><input id="q" type="search" placeholder="Search title"><select id="fCat" aria-label="Filter category"></select>
+<select id="fPub" aria-label="Filter status"><option value="">All</option><option value="true">Published</option><option value="false">Unpublished</option></select></div>
+<div class="grid" id="gallery"></div><button id="more">Show more</button></div>
+<dialog id="edit"><form method="dialog"><h2>Edit image</h2><div class="row"><input id="eTitle" maxlength="80" required></div><div class="row"><select id="eCat"></select><label><input type="checkbox" id="ePub"> Published</label></div>
+<div class="row"><button value="save">Save</button><button value="cancel" formnovalidate>Cancel</button></div></form></dialog>
+<dialog id="view"><form method="dialog"><img id="big" alt=""><p><button>Close</button></p></form></dialog>
+</main><script src="../assets/config.js"></script><script src="../assets/api.js"></script><script src="../assets/admin.js"></script></body></html>

@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.therizestudios.fixtile",
+        "sha256_cert_fingerprints": ["40:70:9C:DF:89:5E:D4:54:59:4D:27:52:A5:37:FC:F5:AF:61:B5:68:FE:1C:BA:34:FC:6A:74:16:E3:08:FD:DA"]
+      }
+    }]

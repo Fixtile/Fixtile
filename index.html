@@ -124,9 +124,37 @@ input[type=range]{width:100%;accent-color:var(--violet)}
 .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0;justify-items:center}
 .shelf i{font-style:normal}
 body.calm #win,body.calm #win *,body.calm *{animation:none!important;transition:none!important}
+  /* FixTile Premium Splash Screen */
+#fixtile-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #160b3a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity .4s ease;
+}
+
+#fixtile-splash img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#fixtile-splash.hide {
+  opacity: 0;
+  pointer-events: none;
+}
 </style>
 </head>
 <body>
+
+  <div id="fixtile-splash">
+  <img src="splash.png" alt="FixTile - The Rize Studios">
+  </div>
+  
 <div id="bg" aria-hidden="true"><i class="fill"></i><i class="full"></i></div>
 <canvas id="fx"></canvas>
 <div id="app">
@@ -731,6 +759,21 @@ if ("serviceWorker" in navigator) {
       .catch((error) => console.error("Service Worker Error:", error));
   });
 }
+  </script>
+  <script>
+window.addEventListener("load", function() {
+  setTimeout(function() {
+    const splash = document.getElementById("fixtile-splash");
+
+    if (splash) {
+      splash.classList.add("hide");
+
+      setTimeout(function() {
+        splash.remove();
+      }, 400);
+    }
+  }, 2500);
+});
   </script>
 </body>
 </html>

@@ -2,50 +2,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="../assets/admin.css">
-  <title>FixTile Admin Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/admin.css">
+<title>FixTile Admin Login</title>
 </head>
+
 <body>
 <main style="max-width:400px;padding-top:12vh">
-  <form class="card" id="f">
-    <h1>FixTile Admin</h1>
-    <div id="msg" role="alert"></div>
 
-    <div class="row">
-      <input id="email" type="email" placeholder="Email"
-        autocomplete="username" required style="width:100%">
-    </div>
+<form class="card" id="f">
+<h1>FixTile Admin</h1>
+<div id="msg" role="alert"></div>
 
-    <div class="row">
-      <input id="pw" type="password" placeholder="Password"
-        autocomplete="current-password" required style="width:100%">
-    </div>
+<div class="row">
+<input id="email" type="email"
+placeholder="Email" autocomplete="username"
+required style="width:100%">
+</div>
 
-    <button id="go" type="submit" style="width:100%">
-      Log in
-    </button>
+<div class="row">
+<input id="pw" type="password"
+placeholder="Password"
+autocomplete="current-password"
+required style="width:100%">
+</div>
 
-    <button id="forgot" type="button"
-      style="width:100%;margin-top:12px">
-      Forgot Password?
-    </button>
-  </form>
+<button id="go" type="submit" style="width:100%">
+Log in
+</button>
+
+<button id="forgot" type="button"
+style="width:100%;margin-top:10px">
+Forgot Password?
+</button>
+
+</form>
 </main>
 
 <script src="../assets/config.js"></script>
 <script src="../assets/api.js"></script>
 
 <script>
-const form = document.getElementById('f');
-const email = document.getElementById('email');
-const pw = document.getElementById('pw');
-const msg = document.getElementById('msg');
-const go = document.getElementById('go');
-const forgot = document.getElementById('forgot');
-
 const err = configError();
 
 if (err) {
@@ -56,13 +55,13 @@ if (err) {
   location.replace('index.html');
 }
 
-form.onsubmit = async e => {
+f.onsubmit = async (e) => {
   e.preventDefault();
   go.disabled = true;
   msg.textContent = 'Signing in...';
 
   try {
-    await login(email.value.trim(), pw.value);
+    await login(email.value, pw.value);
     location.replace('index.html');
   } catch (x) {
     msg.textContent = x.message;
@@ -103,11 +102,16 @@ forgot.onclick = async () => {
     );
 
     if (!response.ok) {
-      throw new Error('Could not send reset email. Please try again.');
+      const result = await response.json();
+      throw new Error(
+        result.msg || result.message ||
+        'Could not send reset email.'
+      );
     }
 
     msg.textContent =
       'Reset email sent! Check your inbox.';
+
   } catch (x) {
     msg.textContent = x.message;
   } finally {
@@ -115,5 +119,6 @@ forgot.onclick = async () => {
   }
 };
 </script>
+
 </body>
 </html>

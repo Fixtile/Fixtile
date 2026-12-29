@@ -124,11 +124,12 @@ input[type=range]{width:100%;accent-color:var(--violet)}
 .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0;justify-items:center}
 .shelf i{font-style:normal}
 body.calm #win,body.calm #win *,body.calm *{animation:none!important;transition:none!important}
-  /* FixTile Premium Splash Screen */
+/* FixTile Cinematic Splash */
 #fixtile-splash {
   position: fixed;
   inset: 0;
   z-index: 999999;
+  overflow: hidden;
   background: #160b3a;
   display: flex;
   align-items: center;
@@ -141,6 +142,55 @@ body.calm #win,body.calm #win *,body.calm *{animation:none!important;transition:
   width: 100%;
   height: 100%;
   object-fit: contain;
+  position: relative;
+  z-index: 1;
+  animation: logoZoom 2.5s ease-in-out forwards;
+}
+
+#fixtile-splash::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 42%,
+    rgba(255, 215, 100, .05) 46%,
+    rgba(255, 215, 100, .65) 50%,
+    rgba(255, 215, 100, .05) 54%,
+    transparent 58%
+  );
+  animation: goldenSweep 2s ease-in-out infinite;
+}
+
+#fixtile-splash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, #ffd70055 0 2px, transparent 4px),
+    radial-gradient(circle at 80% 65%, #ffd70066 0 2px, transparent 4px),
+    radial-gradient(circle at 65% 20%, #ffd70044 0 2px, transparent 4px);
+  animation: particleGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes logoZoom {
+  0% { transform: scale(.82); filter: brightness(.7); }
+  60% { transform: scale(1.04); filter: brightness(1.25); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes goldenSweep {
+  from { transform: translateX(-35%); }
+  to { transform: translateX(35%); }
+}
+
+@keyframes particleGlow {
+  from { opacity: .3; }
+  to { opacity: 1; }
 }
 
 #fixtile-splash.hide {

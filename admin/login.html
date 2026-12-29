@@ -1,10 +1,119 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="../assets/admin.css"><title>FixTile Admin Login</title></head><body><main style="max-width:400px;padding-top:12vh">
-<form class="card" id="f"><h1>FixTile Admin</h1><div id="msg" role="alert"></div>
-<div class="row"><input id="email" type="email" placeholder="Email" autocomplete="username" required style="width:100%"></div>
-<div class="row"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required style="width:100%"></div>
-<button id="go" style="width:100%">Log in</button></form></main>
-<script src="../assets/config.js"></script><script src="../assets/api.js"></script><script>
-const err=configError();if(err){msg.textContent=err;go.disabled=true}else if(session())location.replace('index.html');
-f.onsubmit=async e=>{e.preventDefault();go.disabled=true;msg.textContent='Signing in…';
-  try{await login(email.value,pw.value);location.replace('index.html')}catch(x){msg.textContent=x.message;go.disabled=false}};
-</script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../assets/admin.css">
+  <title>FixTile Admin Login</title>
+</head>
+<body>
+<main style="max-width:400px;padding-top:12vh">
+  <form class="card" id="f">
+    <h1>FixTile Admin</h1>
+    <div id="msg" role="alert"></div>
+
+    <div class="row">
+      <input id="email" type="email" placeholder="Email"
+        autocomplete="username" required style="width:100%">
+    </div>
+
+    <div class="row">
+      <input id="pw" type="password" placeholder="Password"
+        autocomplete="current-password" required style="width:100%">
+    </div>
+
+    <button id="go" type="submit" style="width:100%">
+      Log in
+    </button>
+
+    <button id="forgot" type="button"
+      style="width:100%;margin-top:12px">
+      Forgot Password?
+    </button>
+  </form>
+</main>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/api.js"></script>
+
+<script>
+const form = document.getElementById('f');
+const email = document.getElementById('email');
+const pw = document.getElementById('pw');
+const msg = document.getElementById('msg');
+const go = document.getElementById('go');
+const forgot = document.getElementById('forgot');
+
+const err = configError();
+
+if (err) {
+  msg.textContent = err;
+  go.disabled = true;
+  forgot.disabled = true;
+} else if (session()) {
+  location.replace('index.html');
+}
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  go.disabled = true;
+  msg.textContent = 'Signing in...';
+
+  try {
+    await login(email.value.trim(), pw.value);
+    location.replace('index.html');
+  } catch (x) {
+    msg.textContent = x.message;
+    go.disabled = false;
+  }
+};
+
+forgot.onclick = async () => {
+  const address = email.value.trim();
+
+  if (!address) {
+    msg.textContent = 'Please enter your email first.';
+    email.focus();
+    return;
+  }
+
+  forgot.disabled = true;
+  msg.textContent = 'Sending reset email...';
+
+  try {
+    const cfg = window.FIXTILE_CONFIG;
+
+    const response = await fetch(
+      cfg.url.replace(/\/+$/, '') + '/auth/v1/recover',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': cfg.key
+        },
+        body: JSON.stringify({
+          email: address,
+          redirect_to:
+            location.origin +
+            '/Fixtile/admin/reset-password.html'
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error('Could not send reset email. Please try again.');
+    }
+
+    msg.textContent =
+      'Reset email sent! Check your inbox.';
+  } catch (x) {
+    msg.textContent = x.message;
+  } finally {
+    forgot.disabled = false;
+  }
+};
+</script>
+</body>
+</html>

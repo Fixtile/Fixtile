@@ -1,4 +1,6 @@
-const CACHE_NAME = "fixtile-v1";
+
+const CACHE_NAME = "fixtile-v2";
+const IMAGE_CACHE_NAME = "fixtile-images-v1";
 
 const APP_FILES = [
   "/Fixtile/",
@@ -21,7 +23,11 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter(
+            (key) =>
+              key !== CACHE_NAME &&
+              key !== IMAGE_CACHE_NAME
+          )
           .map((key) => caches.delete(key))
       )
     )
@@ -33,8 +39,49 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
 
+  if (event.request.method !== "GET") {
+    return;
+  }
+
+  // Supabase uploaded image caching
   if (
-    event.request.method !== "GET" ||
+    url.origin === "https://gdslnkrtdjaecrjthljo.supabase.co" &&
+    url.pathname.startsWith(
+      "/storage/v1/object/public/fixtile/"
+    )
+  ) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(IMAGE_CACHE_NAME);
+
+        try {
+          const response = await fetch(event.request);
+
+          if (response.ok) {
+            await cache.put(event.request, response.clone());
+          }
+
+          return response;
+        } catch (error) {
+          const cached = await cache.match(event.request);
+
+          if (cached) {
+            return cached;
+          }
+
+          return new Response("", {
+            status: 504,
+            statusText: "Offline image unavailable"
+          });
+        }
+      })()
+    );
+
+    return;
+  }
+
+  // Existing app caching
+  if (
     url.origin !== self.location.origin ||
     url.pathname.startsWith("/Fixtile/admin/")
   ) {
